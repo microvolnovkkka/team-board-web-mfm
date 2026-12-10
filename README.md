@@ -7,7 +7,7 @@
 1. Откройте Docker Desktop в режиме Linux-контейнеров. В PowerShell на Windows или в терминале macOS выполните команду ниже. Имя публичного образа — `ghcr.io/microvolnovkkka/team-board-api-mfm:latest`.
 
    ```sh
-   docker run -d --name board_demo_mfm -p 127.0.0.1:8084:8080 -v board_demo_data_mfm:/data ghcr.io/microvolnovkkka/team-board-api-mfm:latest
+   docker run -d --name board_demo_mfm -p 127.0.0.1:8084:8080 -v board_data_mfm:/data ghcr.io/microvolnovkkka/team-board-api-mfm:latest
    ```
 
 2. Проверьте http://localhost:8084/health. Откройте сайт репозитория (ссылка выше) и введите `localhost:8084`. Если Chrome/Edge запросит разрешение этому сайту на доступ к локальной сети, разрешите подключение.
@@ -16,7 +16,7 @@
 
 ## Локальная разработка
 
-При работающем API запустите в корне этого репозитория `docker compose up -d` и откройте http://localhost:5173. Команда `docker compose down` остановит локальный интерфейс. Для варианта с установленным Node.js 22.12+ и npm:
+Запустите API готовой командой выше или через Compose из серверного репозитория. Для изменения интерфейса откройте этот репозиторий в VS Code. С установленным Node.js 22.12+ и npm выполните команды ниже. Откройте адрес Vite из терминала (обычно http://127.0.0.1:5173).
 
 ```sh
 npm ci

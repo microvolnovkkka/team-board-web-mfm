@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#193d32" />
+    <title>Команда · Доска задач</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="wordmark">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >Команда
+        </div>
+        <button id="connection" class="pill">
+          <span class="light"></span><span id="host">Подключить сервер</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="board-title">
+        <div>
+          <h1>Доска задач</h1>
+          <p id="summary">Подключите сервер, чтобы открыть карточки команды.</p>
+        </div>
+        <div class="tools">
+          <button id="refresh" disabled>Обновить</button
+          ><button class="primary" id="new" disabled>＋ Новая задача</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <section class="board" aria-label="Колонки доски" id="board"></section>
+    </main>
+    <dialog id="settings">
+      <form id="connect-form">
+        <div class="dialog-head">
+          <h2>Подключение к серверу</h2>
+          <button class="close" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <label
+          >Адрес API<input
+            id="address"
+            placeholder="http://localhost:8084"
+            required
+            autocomplete="url"
+            spellcheck="false"
+        /></label>
+        <p class="hint">
+          Введите адрес запущенного контейнера. Он сохранится в этом браузере.
+        </p>
+        <p id="connect-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Подключиться</button>
+      </form>
+    </dialog>
+    <dialog id="editor">
+      <form id="task-form">
+        <div class="dialog-head">
+          <h2 id="editor-title">Новая задача</h2>
+          <button class="close" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <label>Название<input id="title" maxlength="120" required /></label>
+        <label
+          >Исполнитель<input
+            id="assignee"
+            maxlength="80"
+            placeholder="Можно оставить пустым"
+        /></label>
+        <label
+          >Статус<select id="status">
+            <option value="todo">К выполнению</option>
+            <option value="doing">В работе</option>
+            <option value="done">Готово</option>
+          </select></label
+        >
+        <p id="task-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="danger" id="delete" hidden>
+            Удалить</button
+          ><button type="submit" class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
