@@ -2,6 +2,8 @@
 
 ЛР4 по DevOps. [Открыть доску](https://microvolnovkkka.github.io/team-board-web-mfm/) · [Сервер курсовой](https://github.com/microvolnovkkka/team-board-api-mfm) · [Swagger UI](https://microvolnovkkka.github.io/team-board-api-mfm/)
 
+[Сценарий защиты обеих работ и разбор требований](./ЗАЩИТА.md)
+
 ## Запуск у преподавателя
 
 1. Откройте Docker Desktop в режиме Linux-контейнеров. В PowerShell на Windows или в терминале macOS выполните команду ниже. Имя публичного образа — `ghcr.io/microvolnovkkka/team-board-api-mfm:latest`.
